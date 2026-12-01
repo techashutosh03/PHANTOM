@@ -37,7 +37,7 @@ router.put("/:id", (req, res) => {
   const { progress, status } = req.body;
 
   db.run(
-    "UPDATE missions SET progress = COALESCE(?, progress), status = COALESCE(?, status) WHERE id = ?",
+    "UPDATE missions SET progress = COALESCE(?, progress), status = COALESCE(?, status), updated_at = CURRENT_TIMESTAMP WHERE id = ?",
     [progress, status, id],
     function (err) {
       if (err) return res.status(500).json({ error: err.message });

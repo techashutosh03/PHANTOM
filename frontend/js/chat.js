@@ -24,7 +24,11 @@ document.addEventListener('DOMContentLoaded', () => {
       const res = await fetch('/api/chat/send', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: text })
+        credentials: 'same-origin',
+        body: JSON.stringify({
+          message: text,
+          conversationId: window.phantomConversationId || 'default'
+        })
       });
 
       const data = await res.json();
@@ -70,7 +74,7 @@ document.addEventListener('DOMContentLoaded', () => {
     ttsBtn.addEventListener('click', () => {
       const enabled = voiceAssistant.toggleSpeechOutput();
       ttsBtn.classList.toggle('active', enabled);
-      ttsBtn.innerHTML = enabled ? '🔊 Voice Output: ON' : '🔇 Voice Output: OFF';
+      ttsBtn.innerHTML = enabled ? 'Voice Output: ON' : 'Voice Output: OFF';
       audioSynth.playClickSound();
     });
   }
@@ -94,10 +98,9 @@ function appendMessage(role, content) {
   const msgDiv = document.createElement('div');
   msgDiv.className = `msg-bubble ${role}`;
 
-  const icon = role === 'user' ? '👤' : '👻';
   msgDiv.innerHTML = `
-    <div style="font-size: 11px; color: var(--primary-cyan); margin-bottom: 4px; font-weight: 600;">
-      ${icon} ${role === 'user' ? 'COMMANDER' : 'PHANTOM AI Core'}
+    <div style="font-size: 11px; color: var(--accent-red); margin-bottom: 4px; font-weight: 600;">
+      ${role === 'user' ? 'COMMANDER' : 'PHANTOM AI Core'}
     </div>
     <div>${formatMarkdownText(content)}</div>
   `;
@@ -114,7 +117,7 @@ function appendTypingIndicator() {
   const div = document.createElement('div');
   div.id = id;
   div.className = 'msg-bubble assistant';
-  div.innerHTML = `<span style="color: var(--primary-cyan);">⚡ PHANTOM processing intent...</span>`;
+  div.innerHTML = `<span style="color: var(--accent-red);">PHANTOM processing intent...</span>`;
   container.appendChild(div);
   container.scrollTop = container.scrollHeight;
   return id;
@@ -132,7 +135,7 @@ function formatMarkdownText(text) {
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
     .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
     .replace(/\*(.*?)\*/g, '<em>$1</em>')
-    .replace(/`([^`]+)`/g, '<code style="background:rgba(0,243,255,0.1); padding:2px 6px; border-radius:4px; font-family:var(--font-mono); color:var(--primary-cyan);">$1</code>')
+    .replace(/`([^`]+)`/g, '<code style="background:rgba(239,51,51,0.12); padding:2px 6px; border-radius:4px; font-family:var(--font-mono); color:#fca5a5;">$1</code>')
     .replace(/\n/g, '<br>');
   return formatted;
 }

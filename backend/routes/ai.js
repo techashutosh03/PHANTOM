@@ -13,15 +13,31 @@ router.post("/send", async (req, res) => {
   }
 
   const userMessage = message.trim();
+  const conversationId = String(req.body.conversationId || "default").slice(0, 100);
+
+  db.run(
+    "INSERT OR IGNORE INTO conversations (id, title) VALUES (?, ?)",
+    [conversationId, String(userMessage || "New conversation").slice(0, 80)]
+  );
+  db.run(
+    "UPDATE conversations SET updated_at = CURRENT_TIMESTAMP WHERE id = ?",
+    [conversationId]
+  );
 
   // Save user message to database
-  db.run("INSERT INTO messages (role, content) VALUES (?, ?)", ["user", userMessage]);
+  db.run(
+    "INSERT INTO messages (user_id, role, content, conversation_id) VALUES (?, ?, ?, ?)",
+    ["commander", "user", userMessage, conversationId]
+  );
 
   // 1. Check for System Command Execution
   const commandResult = commandExecutor.parseAndExecute(userMessage);
   if (commandResult.executed) {
     const reply = commandResult.message;
-    db.run("INSERT INTO messages (role, content) VALUES (?, ?)", ["assistant", reply]);
+    db.run(
+      "INSERT INTO messages (user_id, role, content, conversation_id) VALUES (?, ?, ?, ?)",
+      ["commander", "assistant", reply, conversationId]
+    );
     return res.json({
       response: reply,
       isSystemCommand: true,
@@ -34,17 +50,21 @@ router.post("/send", async (req, res) => {
 
   // 3. Retrieve Memory Context & Recent Chat History for AI
   const memoryContext = await new Promise((resolve) => {
-    db.all("SELECT key_type, content FROM memory ORDER BY id DESC LIMIT 10", [], (err, rows) => {
+    db.all("SELECT key_type, content FROM memory ORDER BY pinned DESC, id DESC LIMIT 10", [], (err, rows) => {
       if (err || !rows) resolve([]);
       else resolve(rows);
     });
   });
 
   const chatHistory = await new Promise((resolve) => {
-    db.all("SELECT role, content FROM messages ORDER BY id DESC LIMIT 6", [], (err, rows) => {
-      if (err || !rows) resolve([]);
-      else resolve(rows.reverse());
-    });
+    db.all(
+      "SELECT role, content FROM messages WHERE conversation_id = ? ORDER BY timestamp DESC, id DESC LIMIT 6",
+      [conversationId],
+      (err, rows) => {
+        if (err || !rows) resolve([]);
+        else resolve(rows.reverse());
+      }
+    );
   });
 
   // 4. Generate AI Response via Ollama or Jarvis Fallback
@@ -56,7 +76,10 @@ router.post("/send", async (req, res) => {
   }
 
   // Save assistant message to database
-  db.run("INSERT INTO messages (role, content) VALUES (?, ?)", ["assistant", aiReply]);
+  db.run(
+    "INSERT INTO messages (user_id, role, content, conversation_id) VALUES (?, ?, ?, ?)",
+    ["commander", "assistant", aiReply, conversationId]
+  );
 
   return res.json({
     response: aiReply,
@@ -67,12 +90,17 @@ router.post("/send", async (req, res) => {
 
 // Get Chat History
 router.get("/history", (req, res) => {
-  db.all("SELECT * FROM messages ORDER BY id ASC LIMIT 50", [], (err, rows) => {
-    if (err) {
-      return res.status(500).json({ error: err.message });
+  const conversationId = String(req.query.conversationId || "default").slice(0, 100);
+  db.all(
+    "SELECT * FROM messages WHERE conversation_id = ? ORDER BY id ASC LIMIT 50",
+    [conversationId],
+    (err, rows) => {
+      if (err) {
+        return res.status(500).json({ error: err.message });
+      }
+      res.json(rows);
     }
-    res.json(rows);
-  });
+  );
 });
 
 module.exports = router;

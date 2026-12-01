@@ -75,12 +75,12 @@ class VoiceAssistant {
     if (btn) {
       if (listening) {
         btn.classList.add('active');
-        btn.innerHTML = '🔴 Listening...';
-        btn.style.boxShadow = '0 0 20px var(--neon-red)';
+        btn.innerHTML = 'Listening...';
+        btn.style.borderColor = 'var(--accent-red)';
       } else {
         btn.classList.remove('active');
-        btn.innerHTML = '🎤 Speak';
-        btn.style.boxShadow = 'none';
+        btn.innerHTML = 'Speak';
+        btn.style.borderColor = '';
       }
     }
   }

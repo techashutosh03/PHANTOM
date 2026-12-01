@@ -1,10 +1,12 @@
+require("dotenv").config();
+
 const express = require("express");
-const cors = require("cors");
 const path = require("path");
+const { requireAuth } = require("./middleware/sessionAuth");
+const featuresRouter = require("./routes/features");
 
 const app = express();
 
-app.use(cors());
 app.use(express.json());
 
 // Initialize Database connection
@@ -14,8 +16,13 @@ require("./database/init");
 const frontendPath = path.join(__dirname, "../frontend");
 app.use(express.static(frontendPath));
 
-// API Modular Routes
+// Public Auth Route
 app.use("/api/auth", require("./routes/auth"));
+
+// Protect all subsequent API routes
+app.use("/api", requireAuth);
+
+// API Modular Routes
 app.use("/api/chat", require("./routes/ai"));
 app.use("/api/memory", require("./routes/memory"));
 app.use("/api/missions", require("./routes/missions"));
@@ -26,6 +33,7 @@ app.use("/api/commands", require("./routes/commands"));
 app.use("/api/sos", require("./routes/sos"));
 app.use("/api/health", require("./routes/health"));
 app.use("/api/activity", require("./routes/activity"));
+app.use("/api", featuresRouter);
 
 // Redirect root to Login Page
 app.get("/", (req, res) => {

@@ -3,221 +3,285 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PHANTOM V2 - Personal Intelligence Operating System</title>
+  <title>PHANTOM — Personal Intelligence OS</title>
   <link rel="stylesheet" href="../css/theme.css">
   <link rel="stylesheet" href="../css/dashboard.css">
 </head>
 <body>
 
-  <!-- Particle Mesh Canvas -->
   <canvas id="bgCanvas"></canvas>
 
-  <div class="dashboard-container">
+  <div class="app-frame">
 
-    <!-- HEADER HUD BAR -->
-    <header class="glass-panel hud-header">
-      <div class="brand-section">
-        <div class="arc-reactor">👻</div>
-        <div>
-          <div class="brand-title">PHANTOM V2</div>
-          <div class="brand-sub">Personal Intelligence Operating System</div>
-        </div>
-      </div>
+    <!-- TOP NAVIGATION BAR (Reference Match) -->
+    <header class="top-nav">
+      <a href="#top" class="nav-brand">
+        <span class="brand-mark">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/>
+          </svg>
+        </span>
+        <span class="nav-brand-name">PHANTOM</span>
+      </a>
 
-      <div class="hud-actions">
-        <span class="pill-badge active">🟢 AI Core Online</span>
-        <span class="pill-badge" id="memoryCountBadge">🧠 Vault Synced</span>
-        
-        <div style="text-align: right; border-left: 1px solid var(--border-glass); padding-left: 16px;">
-          <div id="hudLiveClock" style="font-family: var(--font-mono); font-size: 18px; font-weight: 700; color: var(--primary-cyan);">--:--:--</div>
-          <div id="hudLiveDate" style="font-size: 11px; color: var(--text-muted);">---</div>
-        </div>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#top" class="nav-link active">Home</a>
+        <a href="#workspace" class="nav-link">Workspace</a>
+        <a href="#powerFeatures" class="nav-link">Knowledge</a>
+        <a href="#missionsSection" class="nav-link">Missions</a>
+        <a href="#telemetrySection" class="nav-link">Telemetry</a>
+      </nav>
 
-        <button id="muteToggleBtn" class="glow-btn" style="padding: 6px 12px; font-size: 11px;">🔊 Audio: ON</button>
-        <a href="login.html" class="glow-btn" style="border-color: var(--neon-red); color: var(--neon-red); padding: 6px 12px; font-size: 11px; text-decoration: none;">LOGOUT ⏻</a>
+      <div class="nav-actions">
+        <button id="muteToggleBtn" class="icon-circle-btn" title="Toggle Audio" aria-label="Toggle Audio">
+          <svg class="ui-icon" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+        </button>
+        <a id="logoutLink" href="login.html" class="btn-primary">
+          <span>Logout</span>
+          <svg class="ui-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </a>
       </div>
     </header>
 
-    <!-- MAIN DASHBOARD GRID -->
+    <!-- HERO SECTION (Reference Match) -->
+    <section class="hero-section" id="top">
+      <div class="hero-pill">
+        <span class="hero-pill-dot"></span>
+        <span>AI-Powered Personal Intelligence</span>
+      </div>
+
+      <h1 class="hero-title">
+        Build the Future
+        <span class="hero-title-accent">with Personal Intelligence</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        PHANTOM integrates local AI models, document OCR, and mission automation into your daily operations.
+      </p>
+
+      <div class="hero-cta-row">
+        <a href="#chatSection" class="btn-primary">
+          <span>Open AI Core</span>
+          <svg class="ui-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#workspace" class="btn-secondary">Explore Modules</a>
+      </div>
+
+      <!-- 4 Floating Feature Cards + Central 3D Globe -->
+      <div class="hero-stage">
+        <div class="hero-side-col">
+          <a href="#chatSection" class="bento-float-card crimson-tint">
+            <div class="bento-icon-box">
+              <svg class="ui-icon" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            </div>
+            <div class="bento-card-title">AI Models</div>
+            <div class="bento-card-desc">Access local Llama 3 and Jarvis core in one place.</div>
+            <span class="bento-arrow">
+              <svg class="ui-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </span>
+          </a>
+
+          <a href="#powerFeatures" class="bento-float-card">
+            <div class="bento-icon-box">
+              <svg class="ui-icon" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" y1="16" x2="8" y2="16"/><line x1="16" y1="16" x2="16" y2="16"/></svg>
+            </div>
+            <div class="bento-card-title">Automation</div>
+            <div class="bento-card-desc">Preview mission plans and run approved actions safely.</div>
+            <span class="bento-arrow">
+              <svg class="ui-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </span>
+          </a>
+        </div>
+
+        <div class="globe-stage">
+          <canvas id="globeCanvas"></canvas>
+        </div>
+
+        <div class="hero-side-col">
+          <a href="#powerFeatures" class="bento-float-card crimson-tint">
+            <div class="bento-icon-box">
+              <svg class="ui-icon" viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+            </div>
+            <div class="bento-card-title">Analytics</div>
+            <div class="bento-card-desc">Query uploaded PDFs, OCR scans, and daily briefings.</div>
+            <span class="bento-arrow">
+              <svg class="ui-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </span>
+          </a>
+
+          <a href="#powerFeatures" class="bento-float-card">
+            <div class="bento-icon-box">
+              <svg class="ui-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            </div>
+            <div class="bento-card-title">Integrations</div>
+            <div class="bento-card-desc">Connect GitHub status, reminders, and memory vault.</div>
+            <span class="bento-arrow">
+              <svg class="ui-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Bottom Floating Telemetry Bar -->
+      <div class="telemetry-bar">
+        <div class="telemetry-identity">
+          <div class="node-avatars">
+            <span class="node-dot">P</span>
+            <span class="node-dot">AI</span>
+            <span class="node-dot">DB</span>
+          </div>
+          <div>
+            <div style="font-size: 13px; font-weight: 600; color: #ffffff;">PHANTOM Core Active</div>
+            <div id="hudLiveDate" style="font-size: 11px; color: var(--text-muted);">---</div>
+          </div>
+        </div>
+
+        <div class="telemetry-stats">
+          <div class="stat-block">
+            <div class="stat-value" id="cpuUsageVal">--%</div>
+            <div class="stat-label">CPU Load</div>
+          </div>
+          <div class="stat-block">
+            <div class="stat-value" id="ramUsageVal">--%</div>
+            <div class="stat-label">Memory</div>
+          </div>
+          <div class="stat-block">
+            <div class="stat-value" id="memoryCountBadge">0</div>
+            <div class="stat-label">Vault Items</div>
+          </div>
+          <div class="stat-block">
+            <div class="stat-value" id="hudLiveClock">--:--:--</div>
+            <div class="stat-label" id="hudUptime">UPTIME: 0m</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE WORKSPACE -->
+    <div class="workspace-header" id="workspace">
+      <div>
+        <div class="workspace-title">Command Workspace</div>
+        <div class="workspace-sub">Live AI chat, missions, notes, telemetry, and vault operations</div>
+      </div>
+      <span class="pill-badge active">AI Core Online</span>
+    </div>
+
     <main class="dashboard-grid">
 
-      <!-- CARD 1: AI CORE STATUS -->
-      <section class="glass-panel hud-card col-3">
+      <!-- AI CORE CHAT -->
+      <section class="glass-panel hud-card col-6" id="chatSection">
         <div class="card-header">
-          <div class="card-title">🧠 AI Core Status</div>
-          <span style="font-size: 11px; color: var(--neon-green);">ONLINE</span>
+          <div class="card-title">
+            <svg class="ui-icon" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <span>PHANTOM AI Core</span>
+          </div>
+          <button id="ttsBtn" class="glow-btn" style="padding: 4px 12px; font-size: 11px;">Voice Output: ON</button>
         </div>
-        <div style="font-size: 13px; line-height: 1.8;">
-          <div style="display:flex; justify-size:space-between; margin-bottom: 6px;">
-            <span style="color: var(--text-muted);">Brain Engine:</span>
-            <span id="aiBrainEngineText" style="font-weight: 600; color: var(--primary-cyan);">Ollama Llama 3</span>
+
+        <div class="chat-window">
+          <div class="conversation-tools">
+            <select id="conversationSelect" class="hud-input" aria-label="Select conversation"></select>
+            <button type="button" id="newConversationBtn" class="glow-btn" style="white-space: nowrap;">New chat</button>
           </div>
-          <div style="display:flex; justify-size:space-between; margin-bottom: 6px;">
-            <span style="color: var(--text-muted);">Context Window:</span>
-            <span style="color: #fff;">8,192 Tokens</span>
+
+          <div class="messages-list" id="chatMessages">
+            <div class="msg-bubble assistant">
+              <div style="font-size: 11px; color: var(--accent-red); margin-bottom: 4px; font-weight: 600;">PHANTOM AI Core</div>
+              Greetings Commander. PHANTOM OS is ready. Tell me your goals, new skills, or select a conversation above.
+            </div>
           </div>
-          <div style="display:flex; justify-size:space-between; margin-bottom: 6px;">
-            <span style="color: var(--text-muted);">Memory Vault:</span>
-            <span style="color: var(--neon-green);">Selective Extraction</span>
+
+          <div style="display: flex; gap: 6px; margin-bottom: 10px; overflow-x: auto; padding-bottom: 4px;">
+            <button class="glow-btn chat-chip" data-prompt="My goal is to build autonomous AI agents" style="padding: 4px 10px; font-size: 11px;">My goal is...</button>
+            <button class="glow-btn chat-chip" data-prompt="Remember that Python 3.12 is configured for TripVault" style="padding: 4px 10px; font-size: 11px;">Remember...</button>
+            <button class="glow-btn chat-chip" data-prompt="Give me career advice for AI systems" style="padding: 4px 10px; font-size: 11px;">Career advice</button>
           </div>
-          <div style="display:flex; justify-size:space-between;">
-            <span style="color: var(--text-muted);">Voice Engine:</span>
-            <span style="color: var(--primary-cyan);">Explicit Button 🎤</span>
+
+          <div class="chat-input-bar">
+            <input type="text" id="chatInput" class="hud-input" placeholder="Message PHANTOM or click Speak..." autocomplete="off">
+            <button id="voiceBtn" class="glow-btn" style="padding: 10px 14px;">Speak</button>
+            <button id="sendBtn" class="btn-primary" style="padding: 10px 18px;">Send</button>
           </div>
         </div>
       </section>
 
-      <!-- CARD 2: GOAL PREDICTOR & SKILLS ENGINE -->
+      <!-- MISSION CONTROL -->
+      <section class="glass-panel hud-card col-6" id="missionsSection">
+        <div class="card-header">
+          <div class="card-title">
+            <svg class="ui-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+            <span>Mission Control</span>
+          </div>
+          <span class="card-meta">SQLite Persistent</span>
+        </div>
+
+        <div id="missionsContainer" style="max-height: 312px; overflow-y: auto; margin-bottom: 12px;"></div>
+
+        <div style="display: flex; gap: 8px; margin-top: auto;">
+          <input type="text" id="newMissionInput" class="hud-input" placeholder="Create new mission title..." onkeypress="if(event.key==='Enter') addMission()">
+          <button class="btn-primary" onclick="addMission()">Add</button>
+        </div>
+      </section>
+
+      <!-- GOAL PREDICTOR & SKILLS ENGINE -->
       <section class="glass-panel hud-card col-6">
         <div class="card-header">
-          <div class="card-title">🎯 Goal Predictor & Skills Engine</div>
-          <span id="goalPercentText" style="font-size: 12px; font-weight: 700; color: var(--primary-cyan);">42% Complete</span>
+          <div class="card-title">
+            <svg class="ui-icon" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            <span>Goal Predictor & Skills</span>
+          </div>
+          <span id="goalPercentText" style="font-size: 12px; font-weight: 600; color: var(--accent-red);">42% Complete</span>
         </div>
         <div style="margin-bottom: 16px;">
-          <div style="font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px;">Primary Career Goal</div>
-          <div id="goalTitle" style="font-size: 16px; font-weight: 700; color: #fff; margin: 4px 0 10px 0;">Become a World-Class AI Systems Engineer</div>
-          
-          <div class="hud-progress" style="height: 10px;">
+          <div style="font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em;">Primary Career Goal</div>
+          <div id="goalTitle" style="font-size: 15px; font-weight: 600; color: #ffffff; margin: 4px 0 12px 0;">Become a World-Class AI Systems Engineer</div>
+
+          <div class="hud-progress" style="height: 8px;">
             <div id="goalProgressFill" class="hud-progress-fill" style="width: 42%;"></div>
           </div>
-          <div style="display: flex; justify-content: space-between; margin-top: 6px; font-size: 12px; color: var(--text-muted);">
-            <span>Milestone: <strong id="milestoneTitle" style="color: var(--primary-cyan);">Learn PyTorch & Deep Learning</strong></span>
+          <div style="display: flex; justify-content: space-between; margin-top: 8px; font-size: 12px; color: var(--text-muted);">
+            <span>Milestone: <strong id="milestoneTitle" style="color: var(--text-main);">Learn PyTorch & Deep Learning</strong></span>
             <span>Target: Q4 2026</span>
           </div>
         </div>
 
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; border-top: 1px solid var(--border-glass); padding-top: 14px;">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; border-top: 1px solid var(--border-subtle); padding-top: 16px;">
           <div>
-            <div style="font-size: 11px; color: var(--text-muted); text-transform: uppercase; margin-bottom: 6px;">⚡ Current Skills</div>
-            <div id="currentSkillsList">
-              <span class="skill-tag">Java</span>
-              <span class="skill-tag">Node</span>
-              <span class="skill-tag">Python</span>
-              <span class="skill-tag">HTML</span>
-              <span class="skill-tag">CSS</span>
-              <span class="skill-tag">JS</span>
-            </div>
+            <div style="font-size: 11px; color: var(--text-muted); text-transform: uppercase; margin-bottom: 6px;">Current Skills</div>
+            <div id="currentSkillsList"></div>
           </div>
           <div>
-            <div style="font-size: 11px; color: var(--text-muted); text-transform: uppercase; margin-bottom: 6px;">💡 AI Recommended Next Skills</div>
-            <div id="nextSkillsList">
-              <span class="skill-tag recommended">+ PyTorch</span>
-              <span class="skill-tag recommended">+ LLM Fine-Tuning</span>
-              <span class="skill-tag recommended">+ Docker</span>
-            </div>
+            <div style="font-size: 11px; color: var(--text-muted); text-transform: uppercase; margin-bottom: 6px;">Recommended Next</div>
+            <div id="nextSkillsList"></div>
           </div>
         </div>
       </section>
 
-      <!-- CARD 3: AI SUGGESTIONS WIDGET -->
-      <section class="glass-panel hud-card col-3">
-        <div class="card-header">
-          <div class="card-title">💡 Stark AI Nudges</div>
-          <span style="font-size: 11px; color: var(--primary-cyan);">DAILY</span>
-        </div>
-        <div style="display: flex; flex-direction: column; gap: 8px;">
-          <div class="suggestion-item">
-            <span>🐍</span> <span>Continue Python study session today</span>
-          </div>
-          <div class="suggestion-item">
-            <span>🎯</span> <span>Complete Mission 2 in Mission Control</span>
-          </div>
-          <div class="suggestion-item">
-            <span>📝</span> <span>Review PyTorch Notes in Second Brain</span>
-          </div>
-          <div class="suggestion-item">
-            <span>💧</span> <span>Drink water & take a 5-min focus break</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- CARD 4: PHANTOM AI CHAT INTERFACE -->
+      <!-- SECOND BRAIN (NOTES) -->
       <section class="glass-panel hud-card col-6">
         <div class="card-header">
-          <div class="card-title">💬 PHANTOM AI Intelligence Core</div>
-          <div style="display: flex; gap: 8px;">
-            <button id="ttsBtn" class="glow-btn" style="padding: 4px 10px; font-size: 11px;">🔊 Voice Output: ON</button>
+          <div class="card-title">
+            <svg class="ui-icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            <span>Second Brain (Notes)</span>
           </div>
-        </div>
-
-        <div class="chat-window">
-          <div class="messages-list" id="chatMessages">
-            <div class="msg-bubble assistant">
-              <div style="font-size: 11px; color: var(--primary-cyan); margin-bottom: 4px; font-weight: 600;">👻 PHANTOM AI Core</div>
-              Greetings Commander. PHANTOM V2 Personal Intelligence OS is ready.<br><br>
-              I feature <strong>Selective Memory Extraction</strong>. Tell me your goals, new skills, or commands like <em>"Open Chrome"</em> or <em>"Open VS Code"</em>.
-            </div>
-          </div>
-
-          <!-- Quick Chips -->
-          <div style="display: flex; gap: 6px; margin-bottom: 10px; overflow-x: auto; padding-bottom: 4px;">
-            <button class="glow-btn chat-chip" data-prompt="My goal is to build autonomous AI agents" style="padding: 3px 8px; font-size: 11px; text-transform:none;">🎯 My goal is...</button>
-            <button class="glow-btn chat-chip" data-prompt="Open Chrome" style="padding: 3px 8px; font-size: 11px; text-transform:none;">🚀 Open Chrome</button>
-            <button class="glow-btn chat-chip" data-prompt="Open VS Code" style="padding: 3px 8px; font-size: 11px; text-transform:none;">💻 Open VS Code</button>
-            <button class="glow-btn chat-chip" data-prompt="Remember that Python 3.12 is configured for TripVault" style="padding: 3px 8px; font-size: 11px; text-transform:none;">🧠 Remember...</button>
-          </div>
-
-          <div class="chat-input-bar">
-            <input type="text" id="chatInput" class="hud-input" placeholder="Type a message or click 🎤 to speak..." autocomplete="off">
-            <button id="voiceBtn" class="glow-btn" style="padding: 12px 14px;">🎤 Speak</button>
-            <button id="sendBtn" class="glow-btn" style="padding: 12px 18px;">Send</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- CARD 5: MISSION CONTROL -->
-      <section class="glass-panel hud-card col-6">
-        <div class="card-header">
-          <div class="card-title">🎯 Mission Control</div>
-          <span style="font-size: 11px; color: var(--primary-cyan);">SQLite Persistent</span>
-        </div>
-
-        <div id="missionsContainer" style="max-height: 290px; overflow-y: auto; margin-bottom: 14px;">
-          <!-- Loaded via JS -->
-        </div>
-
-        <div style="display: flex; gap: 8px;">
-          <input type="text" id="newMissionInput" class="hud-input" placeholder="+ Create new mission title..." onkeypress="if(event.key==='Enter') addMission()">
-          <button class="glow-btn" onclick="addMission()">+ Add</button>
-        </div>
-      </section>
-
-      <!-- CARD 6: PROJECT TRACKER -->
-      <section class="glass-panel hud-card col-6">
-        <div class="card-header">
-          <div class="card-title">📊 Project Portfolio Tracker</div>
-          <span style="font-size: 11px; color: var(--primary-cyan);">Active Projects</span>
-        </div>
-        <div id="projectsContainer" style="max-height: 280px; overflow-y: auto;">
-          <!-- Loaded via JS -->
-        </div>
-      </section>
-
-      <!-- CARD 7: SECOND BRAIN (NOTES) -->
-      <section class="glass-panel hud-card col-6">
-        <div class="card-header">
-          <div class="card-title">📓 Second Brain (Notes Vault)</div>
           <div style="display: flex; gap: 6px;">
-            <button class="glow-btn note-cat-pill active" id="cat_All" onclick="filterNotesCategory('All')" style="padding: 2px 8px; font-size: 10px;">All</button>
-            <button class="glow-btn note-cat-pill" id="cat_Work" onclick="filterNotesCategory('Work')" style="padding: 2px 8px; font-size: 10px;">Work</button>
-            <button class="glow-btn note-cat-pill" id="cat_Ideas" onclick="filterNotesCategory('Ideas')" style="padding: 2px 8px; font-size: 10px;">Ideas</button>
-            <button class="glow-btn note-cat-pill" id="cat_AI" onclick="filterNotesCategory('AI')" style="padding: 2px 8px; font-size: 10px;">AI</button>
+            <button class="glow-btn note-cat-pill active" id="cat_All" onclick="filterNotesCategory('All')" style="padding: 3px 10px; font-size: 11px;">All</button>
+            <button class="glow-btn note-cat-pill" id="cat_Work" onclick="filterNotesCategory('Work')" style="padding: 3px 10px; font-size: 11px;">Work</button>
+            <button class="glow-btn note-cat-pill" id="cat_Ideas" onclick="filterNotesCategory('Ideas')" style="padding: 3px 10px; font-size: 11px;">Ideas</button>
+            <button class="glow-btn note-cat-pill" id="cat_AI" onclick="filterNotesCategory('AI')" style="padding: 3px 10px; font-size: 11px;">AI</button>
           </div>
         </div>
 
         <div style="margin-bottom: 10px;">
-          <input type="text" id="noteSearchInput" class="hud-input" placeholder="🔍 Search notes instantly..." oninput="fetchNotes('All', this.value)" style="padding: 8px 12px; font-size: 12px;">
+          <input type="text" id="noteSearchInput" class="hud-input" placeholder="Search notes..." oninput="fetchNotes('All', this.value)" style="padding: 8px 12px; font-size: 12px;">
         </div>
 
-        <div id="notesContainer" style="max-height: 180px; overflow-y: auto; margin-bottom: 12px;">
-          <!-- Loaded via JS -->
-        </div>
+        <div id="notesContainer" style="max-height: 176px; overflow-y: auto; margin-bottom: 12px;"></div>
 
-        <!-- Note Creator -->
-        <div style="display: flex; flex-direction: column; gap: 6px; border-top: 1px solid var(--border-glass); padding-top: 10px;">
-          <div style="display: flex; gap: 6px;">
-            <input type="text" id="noteTitleInput" class="hud-input" placeholder="Note Title..." style="padding: 6px 10px; font-size: 12px; flex: 2;">
-            <select id="noteCategorySelect" class="hud-input" style="padding: 6px 10px; font-size: 12px; flex: 1;">
+        <div style="display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--border-subtle); padding-top: 12px;">
+          <div style="display: flex; gap: 8px;">
+            <input type="text" id="noteTitleInput" class="hud-input" placeholder="Note title..." style="padding: 8px 10px; font-size: 12px; flex: 2;">
+            <select id="noteCategorySelect" class="hud-input" style="padding: 8px 10px; font-size: 12px; flex: 1;">
               <option value="Personal">Personal</option>
               <option value="Work">Work</option>
               <option value="Ideas">Ideas</option>
@@ -225,92 +289,189 @@
               <option value="AI">AI</option>
             </select>
           </div>
-          <div style="display: flex; gap: 6px;">
-            <input type="text" id="noteContentInput" class="hud-input" placeholder="Note details..." style="padding: 6px 10px; font-size: 12px; flex: 1;">
-            <button class="glow-btn" onclick="saveNewNote()" style="padding: 6px 14px; font-size: 12px;">Save Note</button>
+          <div style="display: flex; gap: 8px;">
+            <input type="text" id="noteContentInput" class="hud-input" placeholder="Note details..." style="padding: 8px 10px; font-size: 12px; flex: 1;">
+            <button class="btn-primary" onclick="saveNewNote()" style="padding: 8px 16px; font-size: 12px;">Save Note</button>
           </div>
         </div>
       </section>
 
-      <!-- CARD 8: EMOTION ENGINE VISUAL MIRROR -->
+      <!-- PROJECT PORTFOLIO -->
       <section class="glass-panel hud-card col-4">
         <div class="card-header">
-          <div class="card-title">💭 Emotion Mirror</div>
-          <span id="emotionStateLabel" style="font-size: 14px; font-weight: 700; color: var(--primary-cyan);">🔥 Motivated</span>
+          <div class="card-title">
+            <svg class="ui-icon" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            <span>Project Portfolio</span>
+          </div>
+          <span class="card-meta">Active</span>
+        </div>
+        <div id="projectsContainer" style="max-height: 240px; overflow-y: auto;"></div>
+      </section>
+
+      <!-- EMOTION MIRROR -->
+      <section class="glass-panel hud-card col-4">
+        <div class="card-header">
+          <div class="card-title">
+            <svg class="ui-icon" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            <span>Emotion Mirror</span>
+          </div>
+          <span id="emotionStateLabel" style="font-size: 12px; font-weight: 600; color: var(--accent-red);">Motivated</span>
         </div>
 
-        <div style="margin-bottom: 14px;">
+        <div style="margin-bottom: 16px;">
           <div style="display: flex; justify-content: space-between; font-size: 12px; color: var(--text-muted); margin-bottom: 6px;">
             <span>Stress & Fatigue Index</span>
-            <span id="stressPercentText" style="font-weight: 700; color: var(--primary-cyan);">15%</span>
+            <span id="stressPercentText" style="font-weight: 600; color: var(--accent-red);">15%</span>
           </div>
           <div class="hud-progress">
-            <div id="stressBarFill" class="hud-progress-fill" style="width: 15%; background: linear-gradient(90deg, #00ffaa, #ff9900);"></div>
+            <div id="stressBarFill" class="hud-progress-fill" style="width: 15%;"></div>
           </div>
         </div>
 
-        <div id="emotionAdviceCard" style="padding: 12px; border-radius: var(--radius-md); background: rgba(0, 243, 255, 0.06); border: 1px solid var(--border-glass); font-size: 13px; color: #cbd5e1;">
-          ⚡ Focus levels optimal. System prime for deep engineering work.
+        <div id="emotionAdviceCard" style="padding: 12px; border-radius: var(--radius-md); background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-subtle); font-size: 12px; color: var(--text-secondary);">
+          Focus levels optimal. System ready for deep engineering work.
         </div>
       </section>
 
-      <!-- CARD 9: SOS GUARDIAN EMERGENCY -->
+      <!-- SOS GUARDIAN & TELEMETRY -->
       <section id="sosCard" class="glass-panel hud-card col-4">
         <div class="card-header">
-          <div class="card-title" style="color: var(--neon-red);">🚨 SOS Guardian</div>
+          <div class="card-title">
+            <svg class="ui-icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span>SOS Guardian</span>
+          </div>
           <span class="pill-badge alert">ARMED</span>
         </div>
 
-        <button class="sos-trigger-btn" onclick="triggerSOSGuardian()">🆘 ACTIVATE SOS EMERGENCY</button>
-        
-        <div id="sosBannerStatus" style="margin: 12px 0; font-size: 12px; color: var(--neon-green); text-align: center; font-weight: 600;">
-          🛡️ SOS Guardian Standby — Location Available
+        <button class="sos-trigger-btn" onclick="triggerSOSGuardian()">ACTIVATE SOS EMERGENCY</button>
+
+        <div id="sosBannerStatus" style="margin: 12px 0; font-size: 12px; color: var(--status-green); text-align: center; font-weight: 500;">
+          SOS Guardian Standby — Location Available
         </div>
 
-        <button class="glow-btn" onclick="resetSOSGuardian()" style="width: 100%; border-color: var(--text-dim); color: var(--text-dim); padding: 6px; font-size: 11px;">
+        <button class="glow-btn" onclick="resetSOSGuardian()" style="width: 100%;">
           Disarm / Reset SOS
         </button>
-      </section>
 
-      <!-- CARD 10: SYSTEM HEALTH TELEMETRY -->
-      <section class="glass-panel hud-card col-4">
-        <div class="card-header">
-          <div class="card-title">⚙️ System Telemetry</div>
-          <span id="hudUptime" style="font-family: var(--font-mono); font-size: 11px; color: var(--text-dim);">UPTIME: 0m</span>
-        </div>
-
-        <div style="font-size: 12px; display: flex; flex-direction: column; gap: 8px;">
-          <div style="display: flex; justify-content: space-between;">
-            <span style="color: var(--text-muted);">CPU Utilization:</span>
-            <span id="cpuUsageVal" style="font-family: var(--font-mono); color: var(--primary-cyan);">12%</span>
-          </div>
-          <div style="display: flex; justify-content: space-between;">
-            <span style="color: var(--text-muted);">RAM Memory:</span>
-            <span id="ramUsageVal" style="font-family: var(--font-mono); color: var(--primary-cyan);">45%</span>
-          </div>
+        <div id="telemetrySection" style="margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border-subtle); font-size: 12px; display: flex; flex-direction: column; gap: 6px;">
           <div style="display: flex; justify-content: space-between;">
             <span style="color: var(--text-muted);">AI Brain State:</span>
-            <span id="aiStatusVal" style="color: var(--neon-green);">🟢 Active</span>
+            <span id="aiStatusVal" style="color: var(--status-green);">Active</span>
           </div>
           <div style="display: flex; justify-content: space-between;">
             <span style="color: var(--text-muted);">Database:</span>
-            <span id="dbStatusVal" style="color: var(--neon-green);">🟢 Connected</span>
+            <span id="dbStatusVal" style="color: var(--status-green);">Connected (phantom.db)</span>
           </div>
         </div>
       </section>
 
-      <!-- CARD 11: ACTIVITY LOG TIMELINE -->
+      <!-- ACTIVITY LOG -->
       <section class="glass-panel hud-card col-12">
         <div class="card-header">
-          <div class="card-title">📜 System Activity Log Feed</div>
-          <span style="font-size: 11px; color: var(--text-muted);">Live Events</span>
+          <div class="card-title">
+            <svg class="ui-icon" viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+            <span>System Activity Log</span>
+          </div>
+          <span class="card-meta">Live Events</span>
         </div>
-        <div id="activityLogContainer" style="max-height: 130px; overflow-y: auto;">
-          <!-- Loaded via JS -->
-        </div>
+        <div id="activityLogContainer" style="max-height: 140px; overflow-y: auto;"></div>
       </section>
 
     </main>
+
+    <!-- POWER FEATURES SECTION -->
+    <div class="workspace-header">
+      <div>
+        <div class="workspace-title">Intelligence Modules</div>
+        <div class="workspace-sub">Knowledge OCR, mission planning, approved actions, reminders, memory, and GitHub</div>
+      </div>
+    </div>
+
+    <section class="power-grid" id="powerFeatures">
+      <article class="feature-card">
+        <h2>Knowledge Vault</h2>
+        <form id="knowledgeUploadForm">
+          <input id="knowledgeFile" type="file"
+                 accept=".txt,.md,.csv,.pdf,.png,.jpg,.jpeg" required>
+          <button class="btn-primary">Upload and extract text</button>
+        </form>
+
+        <form id="knowledgeSearchForm">
+          <input id="knowledgeQuery" placeholder="Search documents">
+          <button class="glow-btn">Search</button>
+        </form>
+        <ul id="knowledgeResults"></ul>
+
+        <form id="knowledgeAskForm">
+          <input id="knowledgeQuestion" placeholder="Ask about your documents" required>
+          <button class="glow-btn">Ask</button>
+        </form>
+        <p id="knowledgeAnswer" style="font-size: 12px; color: var(--text-secondary);"></p>
+      </article>
+
+      <article class="feature-card">
+        <h2>Mission Planner</h2>
+        <form id="plannerForm">
+          <textarea id="plannerGoal" placeholder="What do you want to accomplish?" required></textarea>
+          <button class="btn-primary">Preview plan</button>
+        </form>
+        <ul id="planPreview"></ul>
+        <button type="button" id="commitPlanBtn" class="btn-primary" hidden>Confirm and create missions</button>
+      </article>
+
+      <article class="feature-card">
+        <h2>Approved Actions</h2>
+        <form id="actionForm">
+          <label for="approvedApp" style="font-size: 12px; color: var(--text-secondary);">Open approved app</label>
+          <select id="approvedApp">
+            <option>Google Chrome</option>
+            <option>Visual Studio Code</option>
+            <option>Terminal</option>
+            <option>Calculator</option>
+          </select>
+          <button class="btn-primary">Preview action</button>
+        </form>
+        <p id="actionStatus" style="font-size: 12px; color: var(--text-secondary);"></p>
+      </article>
+
+      <article class="feature-card">
+        <h2>Reminders</h2>
+        <form id="reminderForm">
+          <input id="reminderTitle" placeholder="Reminder" required>
+          <input id="reminderAt" type="datetime-local" required>
+          <button class="btn-primary">Add reminder</button>
+        </form>
+        <button type="button" id="enableNotificationsBtn" class="glow-btn">Enable browser notifications</button>
+        <ul id="reminderList"></ul>
+      </article>
+
+      <article class="feature-card">
+        <h2>Daily Briefing</h2>
+        <button type="button" id="refreshBriefingBtn" class="glow-btn">Refresh briefing</button>
+        <ul id="briefingList"></ul>
+      </article>
+
+      <article class="feature-card">
+        <h2>Memory Vault</h2>
+        <button type="button" id="refreshMemoryBtn" class="glow-btn">Refresh memory</button>
+        <ul id="memoryList"></ul>
+      </article>
+
+      <article class="feature-card">
+        <h2>Proactive Insights</h2>
+        <button type="button" id="refreshInsightsBtn" class="glow-btn">Refresh insights</button>
+        <ul id="insightList"></ul>
+      </article>
+
+      <article class="feature-card">
+        <h2>GitHub</h2>
+        <button type="button" id="loadGithubBtn" class="glow-btn">Load repository status</button>
+        <ul id="githubList"></ul>
+      </article>
+
+      <p id="featureStatus" aria-live="polite"></p>
+    </section>
+
   </div>
 
   <!-- Scripts -->
@@ -319,5 +480,6 @@
   <script src="../js/chat.js"></script>
   <script src="../js/dashboard.js"></script>
   <script src="../js/app.js"></script>
+  <script src="/js/features.js" defer></script>
 </body>
 </html>

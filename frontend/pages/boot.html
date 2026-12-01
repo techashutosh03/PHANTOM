@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PHANTOM V2 - System Boot</title>
+  <title>PHANTOM — System Boot</title>
   <link rel="stylesheet" href="../css/theme.css">
   <link rel="stylesheet" href="../css/boot.css">
 </head>
@@ -14,21 +14,23 @@
   <div class="boot-container">
     <div class="boot-box">
       <div class="boot-header">
-        <div class="arc-reactor">👻</div>
+        <div class="boot-mark">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/>
+          </svg>
+        </div>
         <div>
-          <div class="boot-title">PHANTOM V2 KERNEL</div>
-          <div style="font-size: 12px; color: var(--text-muted);">PERSONAL INTELLIGENCE OPERATING SYSTEM</div>
+          <div class="boot-title">PHANTOM KERNEL</div>
+          <div style="font-size: 12px; color: var(--text-muted);">Personal Intelligence Operating System</div>
         </div>
       </div>
 
-      <div class="boot-terminal" id="terminalLogs">
-        <!-- Dynamic Logs appended via JS -->
-      </div>
+      <div class="boot-terminal" id="terminalLogs"></div>
 
       <div class="progress-section">
         <div class="progress-label">
           <span id="bootStatusText">INITIALIZING KERNEL...</span>
-          <span id="bootPercentText">0%</span>
+          <span id="bootPercentText" style="color: var(--accent-red);">0%</span>
         </div>
         <div class="progress-bar-bg">
           <div class="progress-bar-fill" id="bootProgressBar"></div>
@@ -41,13 +43,13 @@
   <script src="../js/app.js"></script>
   <script>
     const sequence = [
-      { text: "Initializing PHANTOM V2 Operating System Kernel...", percent: 15 },
-      { text: "Loading AI Intelligence Core & Local Ollama Bridge...", percent: 32 },
-      { text: "Connecting Smart Memory Vault (phantom.db)...", percent: 50 },
-      { text: "Initializing SOS Guardian Protocol (Location Ready)...", percent: 68 },
-      { text: "Voice Assistant Engine Ready (Web Speech API)...", percent: 85 },
+      { text: "Initializing PHANTOM Operating System Kernel...", percent: 15 },
+      { text: "Loading AI Core & Local Ollama Bridge...", percent: 32 },
+      { text: "Connecting Memory Vault & Knowledge OCR (phantom.db)...", percent: 50 },
+      { text: "Initializing SOS Guardian & Session Auth...", percent: 68 },
+      { text: "Voice Engine Ready (Web Speech API)...", percent: 85 },
       { text: "Database Sync Complete. Commander Authenticated.", percent: 95 },
-      { text: "ACCESS GRANTED. Welcome, Commander Stark.", percent: 100 }
+      { text: "ACCESS GRANTED. Welcome, Commander.", percent: 100 }
     ];
 
     const logsContainer = document.getElementById('terminalLogs');
@@ -60,7 +62,6 @@
     function runBootStep() {
       if (index < sequence.length) {
         const step = sequence[index];
-        
         const now = new Date().toLocaleTimeString([], { hour12: false, fractionalSecondDigits: 2 });
         const line = document.createElement('div');
         line.className = 'log-line';
@@ -83,14 +84,14 @@
           audioSynth.playChimeSound();
           setTimeout(() => {
             window.location.href = 'index.html';
-          }, 1000);
+          }, 850);
         } else {
-          setTimeout(runBootStep, 450);
+          setTimeout(runBootStep, 360);
         }
       }
     }
 
-    setTimeout(runBootStep, 500);
+    setTimeout(runBootStep, 400);
   </script>
 </body>
 </html>
